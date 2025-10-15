@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Recipe Finder | Find Recipes by Ingredients</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      margin: 0;
+      background-color: #fffaf5;
+      color: #333;
+    }
+    header {
+      background: linear-gradient(90deg, #ffb347, #ffcc33);
+      color: white;
+      text-align: center;
+      padding: 2rem 1rem;
+      border-bottom-left-radius: 40px;
+      border-bottom-right-radius: 40px;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 2.5rem;
+    }
+    header p {
+      margin-top: 0.5rem;
+      font-size: 1.1rem;
+    }
+
+    .category-section {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1rem;
+      padding: 2rem;
+    }
+    .category {
+      background: white;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      border-radius: 20px;
+      padding: 1.5rem;
+      width: 180px;
+      text-align: center;
+      transition: transform 0.3s;
+      cursor: pointer;
+    }
+    .category:hover {
+      transform: translateY(-5px);
+    }
+    .category h3 {
+      margin-top: 0.5rem;
+      color: #444;
+    }
+
+    .ingredient-section {
+      text-align: center;
+      background-color: #fff4e0;
+      padding: 3rem 1rem;
+      border-top-left-radius: 40px;
+      border-top-right-radius: 40px;
+    }
+    .ingredient-section h2 {
+      font-size: 1.8rem;
+      color: #333;
+    }
+    .ingredient-section input {
+      margin-top: 1rem;
+      width: 60%;
+      max-width: 500px;
+      padding: 0.8rem;
+      border-radius: 10px;
+      border: 1px solid #ccc;
+      font-size: 1rem;
+    }
+    .ingredient-section button {
+      display: block;
+      margin: 1.5rem auto 0;
+      background: #ffb347;
+      color: white;
+      border: none;
+      padding: 0.9rem 2rem;
+      font-size: 1rem;
+      border-radius: 25px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    .ingredient-section button:hover {
+      background: #ff9933;
+    }
+
+    footer {
+      text-align: center;
+      padding: 1.5rem;
+      background-color: #333;
+      color: white;
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 600px) {
+      header h1 {
+        font-size: 2rem;
+      }
+      .ingredient-section input {
+        width: 80%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Recipe Finder</h1>
+    <p>Find delicious recipes with the ingredients you already have!</p>
+  </header>
+
+  <section class="category-section">
+  <div class="category" data-category="bakery">
+    <img src="https://img.icons8.com/color/96/bread.png" alt="Bakery" />
+    <h3>Bakery</h3>
+  </div>
+  <div class="category" data-category="drinks">
+    <img src="https://img.icons8.com/color/96/cocktail.png" alt="Drinks" />
+    <h3>Drinks</h3>
+  </div>
+  <div class="category" data-category="nonveg">
+    <img src="https://img.icons8.com/color/96/chicken.png" alt="Non Veg" />
+    <h3>Non-Veg</h3>
+  </div>
+  <div class="category" data-category="veg">
+    <img src="https://img.icons8.com/color/96/salad.png" alt="Veg" />
+    <h3>Veg</h3>
+  </div>
+  <div class="category" data-category="fastfood">
+    <img src="https://img.icons8.com/color/96/hamburger.png" alt="Fast Food" />
+    <h3>Fast Food</h3>
+  </div>
+  <div class="category" data-category="cereal">
+    <img src="https://img.icons8.com/color/96/cereal.png" alt="Cereal" />
+    <h3>Cereal</h3>
+  </div>
+  <div class="category" data-category="meal">
+    <img src="https://img.icons8.com/color/96/steak.png" alt="Meal" />
+    <h3>Meal</h3>
+  </div>
+  <!-- 🌟 New Fusion Category -->
+  <div class="category" data-category="fusion">
+    <img src="https://img.icons8.com/color/96/sushi.png" alt="Fusion" />
+    <h3>Fusion</h3>
+  </div>
+</section>
+
+
+  <section class="ingredient-section">
+    <h2>Enter Ingredients You Have</h2>
+    <p>Example: chicken, tomato, butter, garlic</p>
+    <input type="text" id="ingredientsInput" placeholder="Type ingredients separated by commas...">
+    <button onclick="searchRecipes()">Find Recipes</button>
+  </section>
+
+  <footer>
+    © 2025 Recipe Finder | Made with ❤️ for food lovers
+  </footer>
+
+  <script>
+    let selectedCategory = null;
+
+    document.querySelectorAll('.category').forEach(cat => {
+      cat.addEventListener('click', () => {
+        document.querySelectorAll('.category').forEach(c => c.style.border = 'none');
+        cat.style.border = '3px solid #ff9933';
+        selectedCategory = cat.getAttribute('data-category');
+      });
+    });
+
+    function searchRecipes() {
+      const ingredients = document.getElementById('ingredientsInput').value;
+      if (!ingredients) {
+        alert("Please enter at least one ingredient!");
+        return;
+      }
+
+      // Here, you'll later connect this to your backend (Flask/FastAPI)
+      console.log("Selected Category:", selectedCategory);
+      console.log("Ingredients:", ingredients);
+
+      alert(`Searching for ${selectedCategory || "all"} recipes with: ${ingredients}`);
+    }
+  </script>
+</body>
+</html>
